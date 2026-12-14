@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrewVote | Scroll to Brew</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="navbar">
+        <a class="brand" href="#">
+            <span class="brand-icon">☕</span>
+            <span>Brew<span class="brand-light">Vote</span></span>
+        </a>
+        <span class="nav-tag">YOUR DAILY COFFEE CLUB</span>
+        <a href="#vote-section" class="nav-button">Vote now ↗</a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="live-dot"></span> THE COMMUNITY COFFEE BATTLE</span>
+                <h1>Life begins<br>after <span>coffee.</span></h1>
+                <p class="hero-description">
+                    Every cup has a personality. Every sip has a story.
+                    Scroll down, watch the magic brew, and vote for your favourite.
+                </p>
+                <a href="#vote-section" class="primary-button">Explore the brews <span>↓</span></a>
+                <div class="hero-note">MADE FOR COFFEE LOVERS · ONE VOTE AT A TIME</div>
+            </div>
+
+            <div class="hero-art" id="heroArt">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <span class="bean bean-one">✦</span>
+                <span class="bean bean-two">✧</span>
+                <span class="bean bean-three">✦</span>
+                <div class="coffee-stage">
+                    <div class="steam steam-one"></div>
+                    <div class="steam steam-two"></div>
+                    <div class="steam steam-three"></div>
+                    <div class="cup">
+                        <div class="cup-top">
+                            <div class="coffee-liquid" id="coffeeLiquid"></div>
+                            <div class="cup-shine"></div>
+                        </div>
+                        <div class="cup-body">
+                            <span class="cup-logo">B</span>
+                        </div>
+                        <div class="cup-handle"></div>
+                        <div class="cup-saucer"></div>
+                    </div>
+                    <div class="cup-shadow"></div>
+                </div>
+                <div class="floating-note note-top">☕ freshly brewed</div>
+                <div class="floating-note note-bottom">scroll to fill ↓</div>
+            </div>
+
+            <div class="scroll-indicator">
+                <span class="scroll-line"></span>
+                SCROLL TO BREW
+            </div>
+        </section>
+
+        <section class="brew-section" id="brew-section">
+            <div class="section-kicker">A LITTLE COFFEE MAGIC</div>
+            <h2>Watch your cup <span>come alive.</span></h2>
+            <p class="section-description">
+                Keep scrolling. Your virtual coffee is brewing, one little moment at a time.
+            </p>
+            <div class="brew-progress">
+                <div class="progress-track"><div class="progress-fill" id="brewProgress"></div></div>
+                <span id="brewPercent">0% brewed</span>
+            </div>
+            <div class="brew-message" id="brewMessage">Your coffee journey starts here...</div>
+        </section>
+
+        <section class="vote-section" id="vote-section">
+            <div class="section-kicker">THE MAIN EVENT</div>
+            <h2>Pick your perfect <span>pour.</span></h2>
+            <p class="section-description">Which coffee deserves the crown? Cast your vote below.</p>
+
+            <div class="stats-row">
+                <div class="stat-card"><span>☕</span><strong id="totalCoffees">—</strong><small>COFFEE CHOICES</small></div>
+                <div class="stat-card"><span>♡</span><strong id="totalVotes">—</strong><small>TOTAL VOTES</small></div>
+                <div class="stat-card"><span>♛</span><strong id="leadingCoffee">—</strong><small>CURRENT LEADER</small></div>
+            </div>
+
+            <div class="leader-banner" id="leaderBanner">
+                <span>👑</span>
+                <div><strong>The crowd favourite</strong><small id="leaderMessage">The coffee battle is on!</small></div>
+            </div>
+
+            <div class="coffee-grid" id="coffeeGrid">
+                <div class="loading-state">Brewing your coffee choices...</div>
+            </div>
+            <p class="status-message" id="statusMessage" aria-live="polite"></p>
+        </section>
+
+        <footer>
+            <div class="footer-brand">☕ BrewVote</div>
+            <p>Good coffee. Great company. Your choice.</p>
+            <span>BREWED WITH ♡ FOR COFFEE LOVERS</span>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
